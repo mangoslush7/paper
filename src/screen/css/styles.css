@@ -1,0 +1,505 @@
+/* 색은 앱 아이콘에서 가져옴: 하늘, 바다, 갈아 만든 얼음. 롱·이익은 민트, 숏·손실은 딸기 */
+:root {
+  --ink: #0b3a66;
+  --dim: #44709a;
+  --ice: #f4fbff;
+  --frost: #dcf0fd;
+  --sky: #4698eb;
+  --sea: #2587d8;
+  --mint: #007a65;
+  --berry: #c92a4f;
+  --lemon: #ffd84a;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+[hidden] {
+  display: none !important;
+}
+/* 갈무리체는 4의 배수 크기에서 도트가 또렷함 */
+body {
+  background: linear-gradient(#4698eb, #a9d9f9 50vh, #57b2ee) fixed;
+  color: var(--ink);
+  font:
+    16px/1.4 SlushPixel,
+    -apple-system,
+    'Apple SD Gothic Neo',
+    sans-serif;
+  word-break: keep-all;
+  -webkit-text-size-adjust: 100%;
+}
+.app {
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 92px);
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 4px solid var(--lemon);
+}
+.stage {
+  position: relative;
+  padding-top: env(safe-area-inset-top);
+  background: #4698eb;
+}
+.scene {
+  display: block;
+  width: 100%;
+  height: 224px;
+  image-rendering: pixelated;
+}
+.scene.tall {
+  height: 352px;
+}
+header {
+  position: absolute;
+  left: 16px;
+  top: calc(env(safe-area-inset-top) + 12px);
+  color: #fff;
+}
+h1 {
+  font-size: 28px;
+  line-height: 1.2;
+}
+header h1 {
+  text-shadow:
+    2px 0 var(--ink),
+    -2px 0 var(--ink),
+    0 2px var(--ink),
+    0 -2px var(--ink),
+    2px 2px var(--ink),
+    0 4px var(--ink);
+}
+header p {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 8px;
+  background: var(--ink);
+  font-size: 12px;
+}
+/* 도트 모서리 상자 */
+.card,
+#flow button,
+.push,
+#errPage {
+  box-shadow:
+    0 -4px var(--ink),
+    0 4px var(--ink),
+    4px 0 var(--ink),
+    -4px 0 var(--ink);
+}
+.card {
+  position: relative;
+  margin: 24px 14px 0;
+  padding: 26px 12px 12px;
+  background: var(--ice);
+}
+.card:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 18px;
+  background: var(--cap) 0 0 / 192px 18px repeat-x;
+  image-rendering: pixelated;
+}
+h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+h2 span {
+  color: var(--dim);
+  font-size: 12px;
+  font-weight: 400;
+}
+#flow {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: -14px 14px 0;
+}
+#flow button {
+  min-height: 64px;
+  background: var(--ice);
+}
+#flow button:active,
+.push:active {
+  transform: translateY(4px);
+}
+#flow b,
+.count b {
+  display: block;
+  font-size: 24px;
+  line-height: 1.2;
+}
+#flow span,
+.count span {
+  color: var(--dim);
+  font-size: 12px;
+}
+.count {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 8px 0;
+  background: var(--frost);
+  text-align: center;
+}
+.win {
+  color: var(--mint);
+}
+.lose {
+  color: var(--berry);
+}
+i.long,
+i.short {
+  padding: 0 6px;
+  background: #00a88a;
+  color: #fff;
+  font-size: 12px;
+  font-style: normal;
+  line-height: 20px;
+}
+i.short {
+  background: #e0416a;
+}
+.plan {
+  padding: 14px 0;
+  border-top: 4px solid var(--frost);
+}
+.count + div .plan:first-child {
+  border-top: 0;
+}
+.plan.off {
+  opacity: 0.6;
+}
+.planTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.planTop .price {
+  color: var(--dim);
+  font-size: 12px;
+}
+.planState {
+  margin-left: auto;
+  font-size: 12px;
+}
+.planState b {
+  font-size: 16px;
+}
+/* SL에서 TP까지의 얼음길 */
+.road {
+  position: relative;
+  height: 8px;
+  margin: 44px 8px 10px;
+  background: linear-gradient(90deg, #ff8fa6 0 25%, #b2def9 25% 75%, #5fdcc0 75%);
+  box-shadow:
+    0 -2px var(--ink),
+    0 2px var(--ink),
+    2px 0 var(--ink),
+    -2px 0 var(--ink);
+}
+.road.range {
+  background: #b2def9;
+}
+.road u {
+  position: absolute;
+  top: -8px;
+  width: 4px;
+  height: 24px;
+  margin-left: -2px;
+  background: var(--ink);
+}
+.road em {
+  position: absolute;
+  bottom: 8px;
+  width: 28px;
+  height: 36px;
+  margin-left: -14px;
+  background: var(--walk0) 0 0 / 28px 36px no-repeat;
+  image-rendering: pixelated;
+}
+.road em {
+  animation: walk 1.6s steps(1) infinite;
+}
+.road em.go {
+  animation-duration: 0.6s;
+}
+@keyframes walk {
+  0%,
+  50% {
+    background-image: var(--walk0);
+    transform: translateY(0);
+  }
+  25% {
+    background-image: var(--walk1);
+    transform: translateY(-2px);
+  }
+  75% {
+    background-image: var(--walk2);
+    transform: translateY(-2px);
+  }
+}
+.ends,
+.widths {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  color: var(--dim);
+  font-size: 12px;
+}
+.ends.two {
+  grid-template-columns: 1fr 1fr;
+}
+.ends b,
+.widths b,
+.ends span,
+.widths span {
+  display: block;
+}
+.ends b:not(.win, .lose),
+.widths b {
+  color: var(--ink);
+}
+.ends span:nth-child(2) {
+  text-align: center;
+}
+.ends span:last-child {
+  text-align: right;
+}
+.widths {
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 10px;
+  padding: 6px 0;
+  background: var(--frost);
+  text-align: center;
+}
+.note,
+.empty {
+  margin-top: 8px;
+  color: var(--dim);
+  font-size: 12px;
+}
+.list {
+  list-style: none;
+}
+.list li {
+  display: grid;
+  grid-template-columns: 44px auto auto 1fr;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  border-top: 2px solid var(--frost);
+}
+.list li.empty {
+  display: block;
+  border: 0;
+}
+.list time {
+  color: var(--dim);
+  font-size: 12px;
+}
+#bkRows li {
+  padding: 6px 0;
+}
+.list em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--dim);
+}
+.list span {
+  text-align: right;
+}
+.list span.win,
+.list span.lose {
+  font-weight: 700;
+}
+.scoreTop {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.scoreTop b {
+  display: block;
+  font-size: 24px;
+  line-height: 1.2;
+}
+.scoreTop span {
+  color: var(--dim);
+  font-size: 12px;
+}
+#chartTab {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 12px;
+  background: var(--frost);
+}
+#chartTab button {
+  min-height: 44px;
+}
+#chartTab button.on {
+  background: var(--sea);
+  color: #fff;
+  font-weight: 700;
+}
+.scoreCard > :not(h2) {
+  text-align: center;
+}
+#readout {
+  min-height: 32px;
+  padding-top: 10px;
+  font-size: 12px;
+}
+#readout b {
+  font-size: 16px;
+}
+#plot {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#plot svg {
+  display: block;
+}
+#plot text {
+  fill: var(--dim);
+  font-size: 12px;
+}
+#plot path {
+  fill: none;
+}
+#plot .grid {
+  stroke: #cfe6f7;
+}
+#plot .grid.zero {
+  stroke: var(--dim);
+}
+#plot .line {
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+#plot .line.up {
+  stroke: #008f76;
+}
+#plot .line.down {
+  stroke: #d62f59;
+}
+#plot .line.ice {
+  stroke: var(--sea);
+  stroke-width: 3;
+}
+#plot .line.need {
+  stroke: var(--ink);
+  stroke-dasharray: 5 4;
+}
+#plot .fill.up {
+  fill: #00a88a26;
+}
+#plot .fill.down {
+  fill: #e0416a26;
+}
+#plot rect.up {
+  fill: #00a88a;
+}
+#plot rect.down {
+  fill: #e0416a;
+}
+#plot .hair {
+  stroke: var(--ink);
+}
+#plot .dot {
+  fill: var(--lemon);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.key {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  margin: 0 6px 4px 8px;
+  border-top: 3px solid var(--sea);
+}
+.key.need {
+  border-top: 2px dashed var(--ink);
+}
+#sides {
+  margin-top: 8px;
+}
+#sides div {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr 1.3fr;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  border-top: 2px solid var(--frost);
+  font-size: 12px;
+}
+#sides i {
+  justify-self: center;
+}
+#sides b {
+  font-size: 16px;
+}
+.push {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 14px;
+  background: var(--lemon);
+  font-weight: 700;
+}
+.push:last-child {
+  margin-bottom: 4px;
+}
+nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 4px solid var(--ink);
+  background: var(--sea);
+  color: #fff;
+}
+nav button {
+  flex: 1;
+  max-width: 143px;
+  min-height: 60px;
+  font-weight: 700;
+}
+nav button.on {
+  background: var(--ice);
+  color: var(--ink);
+}
+.err .app,
+.err nav {
+  display: none;
+}
+#errPage {
+  max-width: 340px;
+  margin: 30vh auto 0;
+  padding: 24px;
+  background: var(--ice);
+  text-align: center;
+}
+#errPage h1 {
+  margin-bottom: 8px;
+  font-size: 20px;
+}

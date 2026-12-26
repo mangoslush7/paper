@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="퀀트슬러시" />
+    <meta name="theme-color" content="#4698eb" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <title>퀀트슬러시</title>
+    <style>
+      /*STYLES*/
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <section id="dashboard">
+        <div class="stage">
+          <canvas id="factory" class="scene tall" role="img" aria-label="슬러시 컵 마스코트들이 얼음섬에서 종목을 나르는 장면"></canvas>
+          <header>
+            <h1>퀀트슬러시</h1>
+            <p><span id="state">연결 중</span> <span id="clock"></span></p>
+          </header>
+        </div>
+        <div class="card">
+          <h2>대시보드</h2>
+          <p class="empty">아직 매매 방식을 정하지 않았어요.</p>
+        </div>
+      </section>
+      <section id="scanner" hidden>
+        <div class="stage">
+          <canvas id="belt" class="scene" role="img" aria-label="종목이 벨트를 타고 검사 문을 지나가는 장면"></canvas>
+        </div>
+        <div class="card">
+          <h2>스캐너</h2>
+          <p class="empty">아직 종목 찾는 기준을 정하지 않았어요.</p>
+        </div>
+      </section>
+      <section id="scenario" hidden>
+        <div class="stage">
+          <canvas id="mixer" class="scene" role="img" aria-label="통과한 종목이 믹서에서 시나리오 컵으로 바뀌는 장면"></canvas>
+        </div>
+        <div class="card">
+          <h2>시나리오</h2>
+          <p class="empty">아직 매매 방식을 정하지 않았어요.</p>
+        </div>
+      </section>
+    </div>
+
+    <main id="errPage" hidden>
+      <h1>서버와 연결이 끊겼어요</h1>
+      <p id="why"></p>
+      <button id="retry" class="push">다시 시도</button>
+    </main>
+    <nav>
+      <button data-t="dashboard" class="on">대시보드</button><button data-t="scanner">스캐너</button
+      ><button data-t="scenario">시나리오</button>
+    </nav>
+  </body>
+</html>
